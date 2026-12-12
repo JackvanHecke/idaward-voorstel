@@ -258,13 +258,14 @@ section{position:relative}
 .credits{text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(242,193,78,.12),transparent 60%)}
 .credits h2{margin:0 auto 14px}
 .credits .lead{margin-inline:auto}
-.roll{position:relative;height:520px;overflow:hidden;margin-top:48px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-.roll-inner{animation:roll 46s linear infinite;display:grid;gap:44px;padding-block:20px}
-.roll:hover .roll-inner{animation-play-state:paused}
-@keyframes roll{to{transform:translateY(-50%)}}
-.roll h4{font:500 11px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.roll p{font:400 clamp(20px,2.2vw,26px)/1.45 var(--serif);color:var(--cream)}
-.roll p small{display:block;font:400 14px/1.4 var(--sans);color:var(--dim);margin-bottom:10px}
+.roll{margin-top:56px;text-align:left}
+.roll-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.roll-inner > div{padding:26px 0;border-top:1px solid var(--line)}
+@media (max-width:900px){.roll-inner{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.roll-inner{grid-template-columns:1fr}}
+.roll h4{font:600 12px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.roll p{font:400 clamp(21px,2vw,24px)/1.35 var(--serif);color:var(--cream)}
+.roll p small{display:block;font:400 15px/1.45 var(--sans);color:var(--muted);margin-top:6px}
 .fip{display:inline-flex;margin-top:40px}
 
 /* contact */
@@ -297,9 +298,7 @@ footer .langs span{border:1px solid var(--line);border-radius:999px;padding:4px 
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .roll-inner,.photo .rec::before{animation:none}
-  .roll{height:auto;mask-image:none;-webkit-mask-image:none}
-  .roll-inner > :nth-child(n+7){display:none}
+  .photo .rec::before{animation:none}
 }
 </style>
 </head>
@@ -630,9 +629,6 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.class
 const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
 
 
-// aftiteling: lijst verdubbelen voor een naadloze lus
-const roll=document.getElementById('roll');roll.innerHTML+=roll.innerHTML;
-roll.querySelectorAll(':scope > div:nth-child(n+15)').forEach(d=>d.setAttribute('aria-hidden','true'));
 
 // video's pas laden bij klikken
 document.querySelectorAll('.yt').forEach(v=>v.querySelector('button').addEventListener('click',()=>{
