@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Award — klasfilms voor onderwijs</title>
+<meta name="description" content="ID Award is een audiovisueel productiehuisje voor onderwijs uit Westmalle. Met het FilmUur en de FilmExpeditie maken leerlingen hun eigen klasfilm.">
+<meta name="theme-color" content="#0a0c12">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --night:#0a0c12;
+  --night-2:#11141d;
+  --night-3:#181c28;
+  --line:rgba(243,235,221,.12);
+  --cream:#f3ebdd;
+  --muted:#b5ad9f;
+  --dim:#8a8476;
+  --gold:#f2c14e;
+  --gold-deep:#c8922a;
+  --gold-soft:rgba(242,193,78,.14);
+  --forest:#0f1f17;
+  --forest-2:#16301f;
+  --moss:#8fbf7a;
+  --serif:"Bodoni Moda",Didot,Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  --label:"Hanken Grotesk",system-ui,sans-serif;
+  --wrap:1180px;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--night)}
+html{scrollbar-color:#3a3528 var(--night);accent-color:var(--gold)}
+input,textarea{caret-color:var(--gold)}
+::placeholder{color:var(--dim);opacity:1}
+.wrap{width:min(var(--wrap),100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--night);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* typografie */
+h1,h2,h3{font-weight:400;font-family:var(--serif);letter-spacing:-.01em;line-height:1.02}
+h1{font-size:clamp(52px,8vw,96px);text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,72px);text-wrap:balance}
+h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+em,.gold{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:58ch}
+p+p{margin-top:1em}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1a1205}
+.btn-gold:hover{background:#ffd36a}
+.btn-ghost{border:1px solid var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:rgba(242,193,78,.5);color:var(--gold)}
+.btn svg{width:16px;height:16px}
+
+/* navigatie */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1px solid rgba(242,193,78,.4)}
+.brand b{font:600 15px/1 var(--sans);letter-spacing:.14em}
+.brand small{display:block;font:500 10px/1 var(--label);letter-spacing:.14em;color:var(--dim);margin-top:5px;text-transform:uppercase}
+.nav ul{display:flex;list-style:none;gap:4px;align-items:center}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s}
+.nav ul a:hover{color:var(--cream)}
+.nav ul a.btn{color:#1a1205}
+.nav .btn{padding:11px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--cream);width:44px;height:44px;border-radius:50%;cursor:pointer}
+@media (max-width:900px){
+  .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:rgba(10,12,18,.97);padding:8px 16px 20px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+  .nav ul.open{transform:none;opacity:1;pointer-events:auto}
+  .nav ul a{display:block;padding:14px 4px;font-size:18px;border-bottom:1px solid var(--line);border-radius:0}
+  .nav ul li:last-child a{border:0;margin-top:14px;justify-content:center}
+  .menu-btn{display:grid;place-items:center}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
+#rays{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 72% 0,rgba(242,193,78,.16),transparent 70%)}
+#rays canvas{display:block}
+@media (max-width:900px){#rays{background:radial-gradient(ellipse 90% 50% at 50% 0,rgba(242,193,78,.16),transparent 70%)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(transparent,var(--night));z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{margin:22px 0 26px}
+.hero h1 .line{display:block}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.trophy{position:relative;justify-self:center;width:min(380px,100%,40svh)}
+.trophy img{width:100%;height:auto;border-radius:220px 220px 24px 24px;aspect-ratio:989/1400;object-fit:cover;object-position:top;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(242,193,78,.25)}
+.trophy figcaption{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--night-2);border:1px solid rgba(242,193,78,.35);border-radius:999px;padding:10px 18px;font:500 11px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+@media (max-width:900px){
+  .hero{padding-top:110px}
+  .hero .wrap{grid-template-columns:1fr}
+  .trophy{order:-1;width:min(220px,58%,30svh)}
+}
+
+/* secties */
+section{position:relative}
+.sec{padding:clamp(80px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+
+@media (max-width:900px){.head{grid-template-columns:1fr;gap:20px}}
+
+/* twee projecten */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:36px;background:var(--night-2);overflow:hidden;display:flex;flex-direction:column;gap:18px;text-decoration:none;transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:rgba(242,193,78,.45);transform:translateY(-3px)}
+.card .tag{font:500 11px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.card h3{font-size:clamp(34px,3.6vw,48px)}
+.card p{color:var(--muted)}
+.card ul{list-style:none;display:grid;gap:8px;font-size:15px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:.65em}
+.card .go{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:15px}
+.card.forest{background:linear-gradient(160deg,var(--forest-2),var(--forest))}
+.card.forest li::before{background:var(--moss)}
+.card.forest .go{color:var(--moss)}
+.card.forest:hover{border-color:rgba(143,191,122,.5)}
+.card .glow{position:absolute;width:300px;height:300px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.18),transparent);pointer-events:none}
+.card.forest .glow{background:radial-gradient(closest-side,rgba(143,191,122,.18),transparent)}
+@media (max-width:800px){.duo{grid-template-columns:1fr}.card{padding:28px}}
+
+/* FilmUur */
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.why div{background:var(--night);padding:28px 22px;display:flex;flex-direction:column;gap:14px}
+.why p{font-size:16px;line-height:1.45}
+@media (max-width:1000px){.why{grid-template-columns:1fr 1fr}.why div:last-child{grid-column:span 2}}
+@media (max-width:560px){.why{grid-template-columns:1fr}.why div:last-child{grid-column:auto}}
+
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;margin-top:96px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:40px}}
+.teacher{position:sticky;top:100px;border-radius:var(--r);padding:36px;background:linear-gradient(170deg,rgba(242,193,78,.1),rgba(242,193,78,.02));border:1px solid rgba(242,193,78,.25)}
+@media (max-width:900px){.teacher{position:static}}
+.teacher h3{margin:0 0 20px}
+.teacher ul{list-style:none;display:grid;gap:14px}
+.teacher li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.teacher li svg{width:18px;height:18px;color:var(--gold);margin-top:4px}
+.teacher .note{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--serif);font-size:24px;line-height:1.2}
+
+/* filmstrook-stappen */
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.step{position:relative;display:grid;grid-template-columns:76px 1fr;gap:22px;padding:24px 24px 24px 0;border-radius:var(--r);background:var(--night-2);border:1px solid var(--line);overflow:hidden}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:400 40px/1 var(--serif);color:var(--gold);text-align:center;padding-top:6px;border-right:1px dashed var(--line);background:repeating-linear-gradient(to bottom,transparent 0 10px,rgba(243,235,221,.07) 10px 18px) left/8px 100% no-repeat,repeating-linear-gradient(to bottom,transparent 0 10px,rgba(243,235,221,.07) 10px 18px) right 10px top/8px 100% no-repeat;margin:-24px 0;padding-block:30px}
+@media (max-width:560px){.step{grid-template-columns:54px 1fr;gap:16px;padding-right:18px}.step::before{font-size:30px}}
+.step h4{font:600 18px/1.3 var(--sans);margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+.step .small{margin-top:14px;font-size:14px;color:var(--muted);background:var(--gold-soft);border-radius:10px;padding:12px 14px}
+.step .small b{color:var(--cream);font-weight:600}
+
+/* citaat */
+.quote{margin-top:96px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:56px}
+.quote .mark{font:400 140px/.7 var(--serif);color:var(--gold)}
+.quote blockquote{font:400 clamp(28px,3.4vw,44px)/1.15 var(--serif);max-width:26ch}
+.quote cite{display:block;margin-top:22px;font:normal 15px/1.5 var(--sans);color:var(--muted);max-width:60ch}
+@media (max-width:640px){.quote{grid-template-columns:1fr;gap:6px}.quote .mark{font-size:90px}}
+
+/* opdrachten */
+.script{background:var(--cream);color:#1c1a16;border-radius:var(--r);padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.script::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0,rgba(242,193,78,.25),transparent 40%);pointer-events:none}
+.script h2{margin:0 0 18px;color:#1c1a16}
+.script h2 em{color:#9a6a12}
+.script .lead{color:#5b554a}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.roles span{border:1px solid rgba(28,26,22,.2);border-radius:999px;padding:8px 14px;font:500 12px/1 var(--label);letter-spacing:.08em;text-transform:uppercase}
+.tasks{columns:2;column-gap:48px;margin-top:36px;list-style:none;counter-reset:t}
+.tasks li{break-inside:avoid;counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:6px;padding:14px 0;border-top:1px solid rgba(28,26,22,.14);font-size:16px}
+.tasks li::before{content:counter(t);font:400 26px/1 var(--serif);color:#9a6a12}
+.tasks li.all{font-weight:500}
+.tasks li.all::after{content:"iedereen";grid-column:2;font:500 10px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#9a6a12;margin-top:2px}
+@media (max-width:800px){.tasks{columns:1}}
+
+/* FilmExpeditie */
+.expeditie{background:linear-gradient(180deg,var(--night) 0,var(--forest) 180px,var(--forest) calc(100% - 180px),var(--night))}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;border:1px solid rgba(143,191,122,.2)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,31,23,.85))}
+.photo .rec{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:8px;font:500 12px/1 var(--label);letter-spacing:.14em;background:rgba(0,0,0,.45);padding:8px 12px;border-radius:999px;z-index:1}
+.photo .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4d3d;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;font:400 clamp(22px,2.6vw,32px)/1.15 var(--serif);max-width:28ch}
+@media (max-width:640px){.photo{aspect-ratio:4/3}}
+
+.info3{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:900px){.info3{grid-template-columns:1fr}}
+.panel{border-radius:var(--r);border:1px solid rgba(143,191,122,.2);background:rgba(10,20,14,.55);padding:32px}
+.panel h3{margin-bottom:20px}
+.locs{list-style:none;display:grid;gap:0}
+.locs li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 0;border-top:1px solid rgba(143,191,122,.15)}
+.locs li:first-child{border-top:0;padding-top:0}
+.locs b{display:block;font-weight:600}
+.locs span{color:var(--muted);font-size:15px}
+.locs svg{width:20px;height:20px;color:var(--moss);margin-top:3px}
+.price p{color:var(--muted);font-size:15.5px}
+.price .extra{margin-top:20px;padding-top:18px;border-top:1px solid rgba(143,191,122,.15);font-size:15px;color:var(--muted)}
+
+/* draaiboek */
+.program{margin-top:96px}
+.program .days{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:20px;margin-top:40px}
+@media (max-width:1000px){.program .days{grid-template-columns:1fr}}
+.day{border-radius:var(--r);border:1px solid rgba(143,191,122,.2);background:rgba(10,20,14,.55);padding:30px;display:flex;flex-direction:column;gap:20px}
+.day header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(143,191,122,.15);padding-bottom:16px}
+.day header span{white-space:nowrap;font:500 11px/1 var(--label);letter-spacing:.16em;color:var(--moss);text-transform:uppercase}
+.day header h3{font-size:28px}
+.slot h4{font:500 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.slot ul{list-style:none;display:grid;gap:6px;font-size:15.5px}
+.slot li{padding-left:16px;position:relative}
+.slot li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--moss)}
+.slot p{font-size:15px;color:var(--muted)}
+.opt{border-radius:12px;background:rgba(143,191,122,.07);border:1px solid rgba(143,191,122,.14);padding:18px}
+.opt h4{font:600 16px/1.3 var(--sans);margin-bottom:8px;color:var(--cream);letter-spacing:0;text-transform:none}
+.opt h4 small{display:block;font:500 10px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--moss);margin-bottom:6px}
+.day.finale{background:linear-gradient(170deg,rgba(242,193,78,.14),rgba(242,193,78,.03));border-color:rgba(242,193,78,.3)}
+.day.finale header span{color:var(--gold)}
+.day.finale .slot li::before{background:var(--gold)}
+.day.finale .end{margin-top:auto;font:400 22px/1.25 var(--serif)}
+
+/* video's */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:800px){.videos{grid-template-columns:1fr}}
+.yt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid rgba(143,191,122,.2)}
+.yt button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.yt button:hover img{opacity:.95;transform:scale(1.03)}
+.yt .play{position:relative;width:72px;height:72px;border-radius:50%;background:var(--gold);display:grid;place-items:center;}
+.yt .play svg{width:24px;height:24px;margin-left:4px;color:#1a1205}
+.yt .lbl{position:absolute;left:18px;bottom:16px;font:500 12px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:8px 12px;border-radius:999px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-note{margin-top:14px;font-size:14px;color:var(--muted)}
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center;color:var(--muted);font-size:15px}
+.partners span{border:1px solid rgba(143,191,122,.25);border-radius:999px;padding:8px 14px;color:var(--cream)}
+
+/* over ons */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+.name{font:400 clamp(64px,9vw,96px)/.9 var(--serif);letter-spacing:-.02em}
+.name > span{display:block}
+.name .i{color:var(--gold);font-style:italic}
+.name small{display:block;font:500 12px/1.6 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:26px;max-width:36ch}
+.story p{color:var(--muted);font-size:17.5px}
+.story p:first-child{color:var(--cream);font-size:clamp(20px,1.8vw,23px);line-height:1.5}
+.story blockquote{margin-top:36px;padding:28px 30px;border-radius:var(--r);background:var(--night-2);border:1px solid var(--line);font:400 clamp(22px,2.2vw,28px)/1.3 var(--serif)}
+.story blockquote cite{display:block;margin-top:14px;font:500 12px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:80px;border-top:1px solid var(--line);padding-top:32px}
+.timeline b{display:block;font:400 40px/1 var(--serif);color:var(--gold);margin-bottom:10px}
+.timeline span{color:var(--muted);font-size:15px}
+@media (max-width:800px){.timeline{grid-template-columns:1fr 1fr}}
+
+/* aftiteling */
+.credits{text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(242,193,78,.12),transparent 60%)}
+.credits h2{margin:0 auto 14px}
+.credits .lead{margin-inline:auto}
+.roll{position:relative;height:520px;overflow:hidden;margin-top:48px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.roll-inner{animation:roll 46s linear infinite;display:grid;gap:44px;padding-block:20px}
+.roll:hover .roll-inner{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-50%)}}
+.roll h4{font:500 11px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.roll p{font:400 clamp(20px,2.2vw,26px)/1.45 var(--serif);color:var(--cream)}
+.roll p small{display:block;font:400 14px/1.4 var(--sans);color:var(--dim);margin-bottom:10px}
+.fip{display:inline-flex;margin-top:40px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:40px}}
+.contact .lines{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+.contact .lines a,.contact .lines div{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;flex-wrap:wrap}
+.contact .lines span{font:500 11px/1.8 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.contact .lines b{font-weight:500;font-size:18px;word-break:break-word}
+.contact .lines a:hover b{color:var(--gold)}
+form{border-radius:var(--r);background:var(--night-2);border:1px solid var(--line);padding:32px;display:grid;gap:18px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){form .row{grid-template-columns:1fr}form{padding:22px}}
+label{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--cream);background:var(--night);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:130px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+form .btn{justify-self:start;border:0;cursor:pointer}
+form .hint{font-size:13px;color:var(--dim)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+footer .draft{font-size:14px;color:var(--muted);margin-bottom:28px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;display:inline-block}
+footer a{color:var(--cream);text-underline-offset:3px}
+footer .tag{font:400 clamp(28px,3.6vw,48px)/1.1 var(--serif);max-width:22ch}
+footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:48px;color:var(--dim);font-size:14px}
+footer .langs{display:flex;gap:8px;flex-wrap:wrap}
+footer .langs span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:500 11px/1.4 var(--label);letter-spacing:.1em}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .roll-inner,.photo .rec::before{animation:none}
+  .roll{height:auto;mask-image:none;-webkit-mask-image:none}
+  .roll-inner > :nth-child(n+7){display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga direct naar de inhoud</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ID Award, naar boven">
+      <img class="brand-mark" src="img/award.jpg" alt="" width="36" height="36">
+      <span><b>ID AWARD</b><small>klasfilms sinds 2000</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <ul id="menu">
+      <li><a href="#filmuur">FilmUur</a></li>
+      <li><a href="#filmexpeditie">FilmExpeditie</a></li>
+      <li><a href="#over-ons">Over ons</a></li>
+      <li><a href="#scholen">Scholen</a></li>
+      <li><a class="btn btn-gold" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="inhoud">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div id="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1><span class="line">Een klasfilm</span><span class="line"><em>die bijblijft.</em></span></h1>
+      <p class="lead">ID Award is een audiovisueel productiehuisje voor onderwijs. Leerlingen maken samen een film over vriendschap, herinneringen en dromen voor later — voor elkaar én voor hun ouders. Sinds 2016 deden al meer dan 4000 leerlingen en leerkrachten mee, in Vlaanderen en Nederland.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#filmuur">FilmUur in je school
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#filmexpeditie">FilmExpeditie in Malle of Herentals</a>
+      </div>
+    </div>
+    <figure class="trophy">
+      <img src="img/award.jpg" alt="Gouden ID Award-beeldje dat een stralende gloeilamp omhoog houdt, op een sterrenhemel van gouden lichtjes" width="989" height="1400">
+      <figcaption>The ID Award Connection</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- TWEE PROJECTEN -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Binnen de klas, <em>of midden in het bos.</em></h2></div>
+      <p class="lead">Elke leerling krijgt een rol en komt in beeld. Het resultaat is geen oppervlakkig filmpje, maar een document waar de hele klas later naar teruggrijpt.</p>
+    </div>
+    <div class="duo">
+      <a class="card" href="#filmuur">
+        <span class="glow"></span>
+        <span class="tag">In je eigen school · online begeleid</span>
+        <h3>FilmUur</h3>
+        <p>Een kant-en-klaar klasproject. De leerlingen filmen zelfstandig met een smartphone of tablet, wij monteren er een warme, persoonlijke klasfilm van.</p>
+        <ul><li>Geen extra planlast voor de leerkracht</li><li>Vlaanderen en Nederland</li><li>Begeleiding en montage inbegrepen</li></ul>
+        <span class="go">Ontdek het FilmUur →</span>
+      </a>
+      <a class="card forest" href="#filmexpeditie">
+        <span class="glow"></span>
+        <span class="tag">Meerdaagse · met overnachting</span>
+        <h3>FilmExpeditie</h3>
+        <p>Meer dan zee- of bosklassen. Een creatieve meerdaagse vol natuur, samenwerking en avontuur, met een première van de eigen klasfilm op groot scherm.</p>
+        <ul><li>5de en 6de leerjaar + eerste graad secundair</li><li>Malle, Westmalle of Herentals</li><li>Begeleiding, materiaal en montage inbegrepen</li></ul>
+        <span class="go">Ontdek de FilmExpeditie →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FILMUUR -->
+<section class="sec" id="filmuur">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Meer memorabel dan <em>een klasfoto.</em></h2></div>
+      <p class="lead">Een persoonlijke film over de klas en de school. Met humor, soms ontroerend door pakkende commentaren en mooie muziek. Het beste beeld kan je zelfs als foto laten afdrukken.</p>
+    </div>
+
+    <div class="why">
+      <div><p>Versterkt de klassfeer en de samenwerking</p></div>
+      <div><p>Elke leerling krijgt een rol: camera, geluid, presentatie, …</p></div>
+      <div><p>Werkt aan leerdoelen en vakoverschrijdende eindtermen</p></div>
+      <div><p>Stimuleert spreken en zelfvertrouwen</p></div>
+      <div><p>Zorgt voor een warme boodschap naar de ouders</p></div>
+    </div>
+
+    <div class="split">
+      <aside class="teacher">
+        <h3>Voor de leerkracht: zo weinig mogelijk extra werk, met maximaal effect.</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg><span>Kant-en-klare opdrachten, persoonlijk opgesteld voor je klasgroep en aan te passen aan het pedagogisch project van de school</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg><span>1 smartphone of tablet per filmteam van ± 5 leerlingen — wij stellen de teams ook graag samen</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg><span>Leerlingen werken grotendeels zelfstandig, op eigen tempo</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg><span>We staan stand-by per mail, WhatsApp en telefoon</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg><span>Begeleiding en montage inbegrepen; jij behoudt het overzicht en alle rechten</span></li>
+        </ul>
+        <p class="note">Perfect voor infoavonden, de schoolwebsite of het <em>einde van het schooljaar.</em></p>
+      </aside>
+
+      <div>
+        <h3 style="margin:0 0 28px">Hoe werkt het? Van voorstel tot première in vier stappen.</h3>
+        <ol class="steps">
+          <li class="step"><div>
+            <h4>Je ontvangt een voorstel</h4>
+            <p>Een voorstel met filmopdrachten. Directie en leerkracht kunnen eigen opdrachten en ideeën toevoegen. Na groen licht bevestig je met de gewenste einddatum en een lijst met enkel de voornamen van de leerlingen, voor de eindgeneriek. Daarna krijg je de toegangscode.</p>
+          </div></li>
+          <li class="step"><div>
+            <h4>De leerlingen gaan aan de slag</h4>
+            <p>In filmteams van ± 5 leerlingen lezen ze met de toegangscode hun FilmInstructiePagina en filmen ze de opdrachten met wat de school heeft: tablets, smartphones, …</p>
+          </div></li>
+          <li class="step"><div>
+            <h4>Wij monteren alles</h4>
+            <p>De beelden komen gratis en veilig bij ons via WeTransfer. Wij monteren professioneel, met feedback voor de leerlingen via de leerkracht.</p>
+          </div></li>
+          <li class="step"><div>
+            <h4>De leerkracht ontvangt de film</h4>
+            <p>Een verborgen link naar de eindmontage, klaar om te tonen aan ouders en leerlingen. Sommige scholen geven de film op een USB-stick mee bij de proclamatie.</p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="quote">
+      <span class="mark" aria-hidden="true">“</span>
+      <div>
+        <blockquote>Een eigentijds, pedagogisch instrument dat past in het Europees kader rond wereldburgerschap en democratie.</blockquote>
+        <cite>Elsie Desmet, persoonlijke assistente van Hilde Crevits, toenmalig Vlaams minister van Onderwijs, over het FilmUur (2016). Op vraag van leerkrachten werd het FilmUur in 2022, met hulp van professor linguïstiek Tinneke Van Hecke, vertaald in het Frans, Engels, Duits en Spaans.</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPDRACHTEN -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="script">
+      <h2>“Jullie zijn de ontwerpers <em>van onze toekomst.”</em></h2>
+      <p class="lead">Zo begint de opdrachtenpagina voor de leerlingen. Ieder bewandelt straks een eigen weg, maar door deze film blijven ze altijd een beetje verbonden. Per team kiezen ze hun rollen — en wisselen ze na elke opname.</p>
+      <div class="roles" aria-label="Filmrollen"><span>Camera</span><span>Script</span><span>Geluid</span><span>Interview</span><span>Presentatie</span></div>
+      <ol class="tasks">
+        <li class="all">Stel jezelf op een originele manier voor: je voornaam en je rol in het team.</li>
+        <li class="all">Maak een vreugdesprong, met een andere achtergrond.</li>
+        <li class="all">Zeg je voornaam en geef een persoonlijke, mooie boodschap aan je ouders.</li>
+        <li>Herinner je je een moment waarop een leerkracht je hielp? Hoe en waarmee?</li>
+        <li>Welke waarden zijn belangrijk in jullie school? Geef een voorbeeld.</li>
+        <li>Een grappige herinnering of leuke scène: een interview, toneeltje of rondleiding.</li>
+        <li>Wat verwachten jullie van de samenleving van morgen? Wat wil je later worden?</li>
+        <li>Ga je je leerkracht missen? Heb je nog een boodschap?</li>
+        <li>Wat wens je je klasgenoten voor later?</li>
+        <li>Vraag je leerkracht, samen in beeld, of er nog hoop is in de jeugd.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FILMEXPEDITIE -->
+<section class="sec expeditie" id="filmexpeditie">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Meer dan zee- of <em>bosklassen.</em></h2></div>
+      <p class="lead">Ook gekend als FilmBosKlassen. Voor het 5de en 6de leerjaar en de eerste graad secundair. In een uitgestrekt natuurdomein werken de leerlingen samen aan filmopdrachten en maken ze hun eigen klasfilm — een waardevol document voor later.</p>
+    </div>
+
+    <figure class="photo">
+      <span class="rec">REC</span>
+      <img src="img/bos.jpg" alt="Leerlingen filmen elkaar in het bos terwijl twee meisjes op een lage boomtak zitten" loading="lazy">
+      <figcaption class="cap">De camera draait, het bos is de studio.</figcaption>
+    </figure>
+
+    <div class="info3">
+      <div class="panel">
+        <h3>Drie locaties</h3>
+        <ul class="locs">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Provinciaal Vormingscentrum, Oostmalle</b><span>Professionele studio en een uitgestrekt natuurdomein</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Scoutsdomein De Brink, Herentals</b><span>Midden in de bossen van de Kempense Heuvelrug</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Jeugdverblijfcentrum Sint-Jansburg, Westmalle</b><span>Aan de uitgestrekte trappistenbossen</span></div></li>
+        </ul>
+      </div>
+      <div class="panel price">
+        <h3>Alles inbegrepen</h3>
+        <p>Inclusief begeleiding van de FilmExpeditie, audiovisueel materiaal en de eindmontage.</p>
+        <p class="extra">Uit te breiden met sport-, cultuur- of sociale modules. De Leonardusschool uit Sint-Lenaarts voegt al drie schooljaren een extra sportdag toe. Prijs op aanvraag: we bekijken graag vrijblijvend welke formule bij je klasgroep past.</p>
+      </div>
+    </div>
+
+    <div class="program">
+      <div class="head" style="margin-bottom:0">
+        <div><h2>Het <em>draaiboek.</em></h2></div>
+        <p class="lead">Een voorbeeld voor een tweedaagse: een vaste kern, met ruimte om zelf accenten te kiezen.</p>
+      </div>
+      <div class="days">
+        <article class="day">
+          <header><h3>Welkom bij de filmcrew</h3><span>Dag 1</span></header>
+          <div class="slot"><h4>Voormiddag</h4><ul><li>Verwelkoming en uitleg</li><li>Filmteams en filmrollen verdelen</li><li>Het natuurdomein verkennen</li><li>Eerste camera-opdrachten</li></ul></div>
+          <div class="slot"><h4>Namiddag</h4><ul><li>Iedereen ziet de eigen beelden op groot scherm</li><li>Filmopdrachten in het domein, of binnen bij slecht weer</li></ul></div>
+          <div class="slot"><h4>Na het vieruurtje</h4><ul><li>Kamers verkennen, bedden opmaken</li><li>Feestje met muziek en dansen</li></ul></div>
+          <div class="slot"><h4>Avond — keuze van de leerkracht</h4><ul><li>Avondspel “Mission Impossible”</li><li>Quiz of improvisatiespel</li><li>Spannend bosspel</li><li>Creatieve opdrachten per filmcrew</li></ul></div>
+        </article>
+        <article class="day">
+          <header><h3>Kies je eigen expeditie</h3><span>Dag 2</span></header>
+          <p style="color:var(--muted);font-size:15px">De leerkrachten kiezen het accent dat het best bij hun klasgroep past.</p>
+          <div class="opt"><h4><small>Mogelijkheid 1</small>Sport &amp; avontuur</h4><p style="font-size:15px;color:var(--muted)">Sport- en samenspelen, een avonturenparcours, groepschallenges en outdoor. Tussendoor filmen de leerlingen actiescènes.</p></div>
+          <div class="opt"><h4><small>Mogelijkheid 2</small>Cultuur &amp; ontdekking</h4><p style="font-size:15px;color:var(--muted)">Een uitstap naar het Kasteel van Renesse: reportage, fotografie, erfgoed en filmische scènes op unieke locaties.</p></div>
+          <div class="opt"><h4><small>Mogelijkheid 3</small>Mission Back in Time</h4><p style="font-size:15px;color:var(--muted)">Een ontmoeting met de senioren van woonzorgcentrum Mariënhove: hoe was het leven vroeger? Versterkt respect en communicatie.</p></div>
+        </article>
+        <article class="day finale">
+          <header><h3>Feestelijke finale</h3><span>Première</span></header>
+          <div class="slot"><h4>Namiddag</h4><ul><li>Laatste opnames</li><li>Eindmontage van de film</li><li>Première op groot scherm</li><li>Groepsmoment</li></ul></div>
+          <p class="end">De klas gaat naar huis met herinneringen <em>én</em> een échte klasfilm — om te tonen op de proclamatie en mee te geven aan elke leerling.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="videos">
+      <div class="yt" data-id="_x5CKXU4jcY">
+        <button aria-label="Speel de video over de FilmExpeditie af"><img src="img/yt-_x5CKXU4jcY.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="lbl">FilmExpeditie</span></button>
+      </div>
+      <div class="yt" data-id="rD_E7S39tP8">
+        <button aria-label="Speel de impressie van het Vormingscentrum in Malle af"><img src="img/yt-rD_E7S39tP8.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="lbl">Vormingscentrum Malle</span></button>
+      </div>
+    </div>
+    <p class="yt-note">De video’s laden pas als je op afspelen klikt. Dan maakt YouTube (Google) verbinding, zonder cookies via youtube-nocookie.com.</p>
+    <div class="partners">Samen met <span>Play&amp;Sport Malle</span><span>Kasteel van Renesse</span><span>wzc Mariënhove</span></div>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section class="sec" id="over-ons">
+  <div class="wrap">
+    <div class="about">
+      <h2 class="name"><span><span class="i">ID</span>a</span><span>+ <span class="i">Ward</span></span><small>The ID Award Connection (TIDAC) · Westmalle, vlak bij de trappistenabdij</small></h2>
+      <div class="story">
+        <p>ID Award is een familiebedrijfje, opgericht in 2000. De naam is een samenvoeging van onze moeder, Ida, en onze vader, Ward.</p>
+        <p>Ze leerden elkaar kennen in de jeugdbeweging, allebei met een passie voor maatschappelijk welzijn en pedagogie. Ida en Ward kregen vijf kinderen. Na een zwaar verkeersongeval werd ID Award opgericht, om iedereen in de familie de kans te geven verder te bouwen aan de passies van onze ouders.</p>
+        <p>De start kwam er toen Ward, tussen alle grote productiehuizen, won met zijn originele scenario voor een campagne op radio en televisie van het ministerie van Onderwijs. Sindsdien maken we klas- en schoolfilms in Vlaanderen en Nederland, telkens met grote tevredenheid van leerkrachten en directies.</p>
+        <blockquote>“De blijvende waarde van het ontdekken van vriendschap komt tot uiting in een zelfgemaakte film die kan dienen als herinnering, maar ook de persoonlijkheid van de studenten bevestigt.”<cite>Ward, drijvende kracht achter het concept</cite></blockquote>
+      </div>
+    </div>
+    <ol class="timeline">
+      <li><b>2000</b><span>ID Award wordt opgericht in Westmalle</span></li>
+      <li><b>2016</b><span>Start van het FilmUur en de FilmBosKlassen</span></li>
+      <li><b>2018</b><span>Appreciatie van de Europese Gemeenschap rond wereldburgerschap</span></li>
+      <li><b>2022</b><span>Het FilmUur in vijf talen</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SCHOLEN / AFTITELING -->
+<section class="sec credits" id="scholen">
+  <div class="wrap">
+    <h2>Scholen die <em>terugkomen.</em></h2>
+    <p class="lead">Meerdere directies schrijven jaar na jaar opnieuw in. De Schatkist in Berchem, De Schakel in Sint-Laureins en Driestap in Leut doen al vier tot zes jaar na elkaar mee.</p>
+    <div class="roll" aria-label="Deelnemende scholen">
+      <div class="roll-inner" id="roll">
+        <div><h4>FilmUur · Vlaanderen</h4><p>Afrit Zuid, Antwerpen<small>het 5de bij juf Eva · het 6de bij juf Ann</small></p></div>
+        <div><h4>Sinds 2014/15</h4><p>Atheneum Veurne</p></div>
+        <div><h4>Sinds 2020</h4><p>De Kiekeboes, Zoersel<small>het zesde bij juf Charlotte</small></p></div>
+        <div><h4>Sinds 2017/18</h4><p>Driestap Leut, Maasmechelen<small>het zesde bij juf Steffi</small></p></div>
+        <div><h4>FilmUur</h4><p>Ursulinen Mechelen<small>6A bij juf Priscilla · 6B bij juf Caroline</small></p></div>
+        <div><h4>FilmUur</h4><p>VBS De Schakel, Sint-Laureins<small>het 6de bij juf Hilde</small></p></div>
+        <div><h4>FilmUur</h4><p>VBS De Schatkist, Berchem<small>de zesdes bij juf Kirsten en juf Romy</small></p></div>
+        <div><h4>FilmUur</h4><p>VBS ’t Klavertje, Noorderwijk</p></div>
+        <div><h4>FilmUur</h4><p>De Springplank, Brugge · Basisschool De Windroos, Machelen · Brugge Centrum Basisschool</p></div>
+        <div><h4>FilmUur · Nederland</h4><p>De Linge, Kapelle-Biezelinge<small>groep 8 bij juf Marleen, sinds 2015/16</small></p></div>
+        <div><h4>FilmUur · Nederland</h4><p>IKC Prins Constantijn, Leeuwarden<small>groep 8 bij meester Richard</small></p></div>
+        <div><h4>FilmUur · Nederland</h4><p>CBS De Regenboog, Dokkum<small>groep 7 bij meester Marten · groep 8 bij meester Robert</small></p></div>
+        <div><h4>FilmExpeditie &amp; FilmBosKlassen</h4><p>Leonardusschool, Sint-Lenaarts<br>College Paters Jozefieten, Melle<br>De Schakel, Baasrode</p></div>
+        <div><h4>Schoolfilms in opdracht · Nederland</h4><p>Pro Emmen · Willem van Oranje College Wijk en Aalburg · Willem van Oranje College Waalwijk · Jacob van Liesveldt College · Praktijkcollege Het Plein, Amsterdam</p></div>
+      </div>
+    </div>
+    <a class="btn btn-ghost fip" href="https://www.idaward.info/filmuur/filminstructiepagina-s" target="_blank" rel="noopener">Leerling? Naar jullie FilmInstructiePagina
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Zullen we samen <em>een film maken?</em></h2>
+      <p class="lead" style="margin-top:20px">Vragen over het FilmUur of de FilmExpeditie? Benieuwd naar de overnachtingen en het lekkere eten? Of wil je je al inschrijven? Laat het ons weten.</p>
+      <div class="lines">
+        <a href="mailto:id.award@yahoo.com"><span>E-mail</span><b>id.award@yahoo.com</b></a>
+        <a href="mailto:woutervanhecke@yahoo.co.uk"><span>FilmExpeditie</span><b>woutervanhecke@yahoo.co.uk</b></a>
+        <div><span>Locatie</span><b>Westmalle, België</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label>Naam<input name="naam" required autocomplete="name"></label>
+        <label>School<input name="school" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>E-mailadres<input name="email" type="email" required autocomplete="email"></label>
+        <label>Interesse
+          <select name="project"><option>FilmUur</option><option>FilmExpeditie</option><option>FilmBosKlassen</option><option>Iets anders</option></select>
+        </label>
+      </div>
+      <label>Bericht<textarea name="bericht" required placeholder="Klas, aantal leerlingen, gewenste periode…"></textarea></label>
+      <button class="btn btn-gold" type="submit">Verstuur via e-mail
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="hint" id="hint">Je e-mailprogramma opent met je bericht, klaar om te versturen. Deze site bewaart of verstuurt zelf niets. <a href="privacy.html" style="color:inherit">Privacy</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="draft">Ontwerpvoorstel — niet de officiële website. De huidige site staat op <a href="https://www.idaward.info/" rel="noopener">idaward.info</a>.</p>
+    <p class="tag">FilmUur. Voor de leerlingen van vandaag. <em>Een waardevol document voor later.</em></p>
+    <div class="bottom">
+      <span>© <span id="yr">2026</span> ID Award · The ID Award Connection, Westmalle · <a href="privacy.html">Privacy</a></span>
+      <span class="langs" aria-label="Het FilmUur bestaat in"><span>NL</span><span>FR</span><span>EN</span><span>DE</span><span>ES</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// menu
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+
+// aftiteling: lijst verdubbelen voor een naadloze lus
+const roll=document.getElementById('roll');roll.innerHTML+=roll.innerHTML;
+roll.querySelectorAll(':scope > div:nth-child(n+15)').forEach(d=>d.setAttribute('aria-hidden','true'));
+
+// video's pas laden bij klikken
+document.querySelectorAll('.yt').forEach(v=>v.querySelector('button').addEventListener('click',()=>{
+  v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+}));
+
+// formulier → mailto
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.checkValidity()){document.getElementById('hint').textContent='Vul je naam, e-mailadres en bericht in.';f.reportValidity();return}
+  const d=new FormData(f);
+  const body=`${d.get('bericht')}\n\n— ${d.get('naam')}${d.get('school')?', '+d.get('school'):''}\n${d.get('email')}`;
+  location.href=`mailto:id.award@yahoo.com?subject=${encodeURIComponent('Vraag over '+d.get('project'))}&body=${encodeURIComponent(body)}`;
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+</script>
+<script type="module">
+import { lightRays } from "./lightrays.js";
+lightRays(document.getElementById("rays"), {
+  originX: innerWidth > 900 ? 0.74 : 0.5,
+  raysColor: "#f2c14e", raysSpeed: 0.6, lightSpread: 0.9, rayLength: 1.4,
+  fadeDistance: 1.1, mouseInfluence: 0.08, noiseAmount: 0.08, distortion: 0.04
+});
+</script>
+</body>
+</html>
